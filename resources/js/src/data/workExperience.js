@@ -83,7 +83,7 @@ export const workExperience = [
     },
     {
         id: 'vercons',
-        role: 'IS Staff',
+        role: 'MIS Staff',
         company: 'RL Vercons Merchant Corp.',
         location: 'Dinalupihan, Bataan',
         period: '09/2018 – 02/2019',
