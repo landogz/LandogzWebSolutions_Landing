@@ -7,6 +7,7 @@ import { useTheme } from '@/hooks/useTheme';
 import { prefersReducedMotion } from '@/sections/landing/sectionVariants';
 import HeroSection from '@/sections/landing/HeroSection';
 import AboutSection from '@/sections/landing/AboutSection';
+import ExperienceSection from '@/sections/landing/ExperienceSection';
 import ServicesSection from '@/sections/landing/ServicesSection';
 import ProjectsSection from '@/sections/landing/ProjectsSection';
 import SkillsSection from '@/sections/landing/SkillsSection';
@@ -28,7 +29,7 @@ function isPlaceholderClientName(name) {
     return /^(acme\b|placeholder|lorem ipsum|test company|sample client|foo corp|bar inc)/i.test(n);
 }
 
-const navIds = ['about', 'services', 'projects', 'skills', 'team', 'testimonials', 'blog', 'contact'];
+const navIds = ['about', 'experience', 'services', 'projects', 'skills', 'team', 'testimonials', 'blog', 'contact'];
 
 export default function LandingPage() {
     const { slug: blogSlug } = useParams();
@@ -328,6 +329,7 @@ export default function LandingPage() {
 
             <HeroSection hero={data.hero} />
             <AboutSection aboutPack={data.aboutPack} sectionViewport={sectionViewport} />
+            <ExperienceSection sectionViewport={sectionViewport} />
             <ServicesSection services={data.services} sectionViewport={sectionViewport} />
             <ProjectsSection
                 projects={data.projects}

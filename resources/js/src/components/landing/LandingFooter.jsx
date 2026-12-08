@@ -1,5 +1,6 @@
 const NAV = [
     { id: 'about', label: 'About' },
+    { id: 'experience', label: 'Experience' },
     { id: 'services', label: 'Services' },
     { id: 'projects', label: 'Projects' },
     { id: 'skills', label: 'Skills' },
