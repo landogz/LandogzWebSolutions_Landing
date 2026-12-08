@@ -85,24 +85,38 @@ export default function HeroSection({ hero }) {
                         </motion.span>
                     </div>
 
-                    <p className="mx-auto mt-5 max-w-xl text-base leading-relaxed text-slate-600 dark:text-slate-300 lg:mx-0 lg:max-w-lg">
+                    <motion.p
+                        initial={{ opacity: 0, y: 12 }}
+                        animate={{ opacity: 1, y: 0 }}
+                        transition={{ delay: 0.16, duration: reduceMotion ? 0.01 : 0.4 }}
+                        className="mx-auto mt-5 max-w-xl text-base leading-relaxed text-slate-600 dark:text-slate-300 lg:mx-0 lg:max-w-lg"
+                    >
                         {hero?.subheading}
-                    </p>
+                    </motion.p>
 
-                    <div className="mt-6 flex flex-wrap justify-center gap-3 lg:justify-start">
-                        <a
+                    <motion.div
+                        initial={{ opacity: 0, y: 12 }}
+                        animate={{ opacity: 1, y: 0 }}
+                        transition={{ delay: 0.24, duration: reduceMotion ? 0.01 : 0.4 }}
+                        className="mt-6 flex flex-wrap justify-center gap-3 lg:justify-start"
+                    >
+                        <motion.a
                             href={hero?.cta_primary_url || '#projects'}
+                            whileHover={reduceMotion ? undefined : { y: -2 }}
+                            whileTap={reduceMotion ? undefined : { scale: 0.98 }}
                             className="inline-flex items-center justify-center rounded-xl bg-landogz-blue px-7 py-3.5 text-sm font-semibold text-white shadow-lg shadow-blue-600/30 transition hover:bg-blue-600 hover:shadow-blue-500/40"
                         >
                             {hero?.cta_primary_text || 'View Our Work'}
-                        </a>
-                        <a
+                        </motion.a>
+                        <motion.a
                             href={hero?.cta_secondary_url || '#contact'}
+                            whileHover={reduceMotion ? undefined : { y: -2 }}
+                            whileTap={reduceMotion ? undefined : { scale: 0.98 }}
                             className="inline-flex items-center justify-center rounded-xl border border-slate-300 bg-white/60 px-7 py-3.5 text-sm font-semibold text-slate-800 backdrop-blur-sm transition hover:bg-white dark:border-white/20 dark:bg-white/5 dark:text-white dark:hover:bg-white/10"
                         >
                             {hero?.cta_secondary_text || 'Get In Touch'}
-                        </a>
-                    </div>
+                        </motion.a>
+                    </motion.div>
 
                 </div>
 

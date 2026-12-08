@@ -37,10 +37,11 @@ function SocialLink({ href, label, children }) {
     );
 }
 
-export default function ContactSection({ site }) {
+export default function ContactSection({ site, sectionViewport }) {
     const [form, setForm] = useState({ name: '', email: '', subject: '', message: '' });
     const [sending, setSending] = useState(false);
     const social = site?.social_links || {};
+    const viewport = sectionViewport || { once: true, amount: 0.15, margin: '-48px' };
 
     async function submit(e) {
         e.preventDefault();
@@ -71,7 +72,7 @@ export default function ContactSection({ site }) {
                     variants={sectionVariants}
                     initial="hidden"
                     whileInView="show"
-                    viewport={{ once: true, amount: 0.15, margin: '-48px' }}
+                    viewport={viewport}
                     className="mt-12 grid min-w-0 gap-8 lg:grid-cols-5 lg:gap-10 lg:items-start"
                 >
                     <div className="flex flex-col lg:col-span-2">

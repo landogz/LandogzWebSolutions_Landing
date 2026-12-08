@@ -1,8 +1,10 @@
 import { useEffect, useState } from 'react';
 import { useParams } from 'react-router-dom';
 import { Helmet } from 'react-helmet-async';
+import { AnimatePresence, motion } from 'framer-motion';
 import { api, unwrap } from '@/services/api';
 import { useTheme } from '@/hooks/useTheme';
+import { prefersReducedMotion } from '@/sections/landing/sectionVariants';
 import HeroSection from '@/sections/landing/HeroSection';
 import AboutSection from '@/sections/landing/AboutSection';
 import ServicesSection from '@/sections/landing/ServicesSection';
@@ -269,41 +271,60 @@ export default function LandingPage() {
                 </div>
             </header>
 
-            {mobileNavOpen ? (
-                <div className="fixed inset-0 z-[60] md:hidden" id="landing-mobile-nav" role="dialog" aria-modal="true" aria-label="Site sections">
-                    <button
-                        type="button"
-                        className="absolute inset-0 bg-slate-950/60 backdrop-blur-sm"
-                        aria-label="Close menu"
-                        onClick={() => setMobileNavOpen(false)}
-                    />
-                    <nav className="absolute right-0 top-0 flex h-full w-[min(100%,20rem)] flex-col gap-1 border-l border-slate-200 bg-white p-4 pt-[calc(1rem+env(safe-area-inset-top))] shadow-xl dark:border-white/10 dark:bg-landogz-navy">
-                        <div className="mb-2 flex items-center justify-between">
-                            <span className="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">Menu</span>
-                            <button
-                                type="button"
-                                className="flex min-h-[44px] min-w-[44px] items-center justify-center rounded-lg text-slate-600 dark:text-slate-300"
-                                onClick={() => setMobileNavOpen(false)}
-                                aria-label="Close menu"
-                            >
-                                <span className="text-2xl leading-none">×</span>
-                            </button>
-                        </div>
-                        {navIds
-                            .filter((id) => id !== 'blog' || showBlogSection)
-                            .map((id) => (
-                                <a
-                                    key={id}
-                                    href={`#${id}`}
-                                    className="rounded-xl px-3 py-3 text-base font-medium capitalize text-slate-800 active:bg-slate-100 dark:text-slate-100 dark:active:bg-white/10"
+            <AnimatePresence>
+                {mobileNavOpen ? (
+                    <motion.div
+                        key="landing-mobile-nav"
+                        className="fixed inset-0 z-[60] md:hidden"
+                        id="landing-mobile-nav"
+                        role="dialog"
+                        aria-modal="true"
+                        aria-label="Site sections"
+                        initial={{ opacity: 0 }}
+                        animate={{ opacity: 1 }}
+                        exit={{ opacity: 0 }}
+                        transition={{ duration: prefersReducedMotion() ? 0.01 : 0.18 }}
+                    >
+                        <button
+                            type="button"
+                            className="absolute inset-0 bg-slate-950/60 backdrop-blur-sm"
+                            aria-label="Close menu"
+                            onClick={() => setMobileNavOpen(false)}
+                        />
+                        <motion.nav
+                            initial={{ x: prefersReducedMotion() ? 0 : '100%' }}
+                            animate={{ x: 0 }}
+                            exit={{ x: prefersReducedMotion() ? 0 : '100%' }}
+                            transition={{ type: 'spring', stiffness: 380, damping: 36 }}
+                            className="absolute right-0 top-0 flex h-full w-[min(100%,20rem)] flex-col gap-1 border-l border-slate-200 bg-white p-4 pt-[calc(1rem+env(safe-area-inset-top))] shadow-xl dark:border-white/10 dark:bg-landogz-navy"
+                        >
+                            <div className="mb-2 flex items-center justify-between">
+                                <span className="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">Menu</span>
+                                <button
+                                    type="button"
+                                    className="flex min-h-[44px] min-w-[44px] items-center justify-center rounded-lg text-slate-600 dark:text-slate-300"
                                     onClick={() => setMobileNavOpen(false)}
+                                    aria-label="Close menu"
                                 >
-                                    {id}
-                                </a>
-                            ))}
-                    </nav>
-                </div>
-            ) : null}
+                                    <span className="text-2xl leading-none">×</span>
+                                </button>
+                            </div>
+                            {navIds
+                                .filter((id) => id !== 'blog' || showBlogSection)
+                                .map((id) => (
+                                    <a
+                                        key={id}
+                                        href={`#${id}`}
+                                        className="rounded-xl px-3 py-3 text-base font-medium capitalize text-slate-800 active:bg-slate-100 dark:text-slate-100 dark:active:bg-white/10"
+                                        onClick={() => setMobileNavOpen(false)}
+                                    >
+                                        {id}
+                                    </a>
+                                ))}
+                        </motion.nav>
+                    </motion.div>
+                ) : null}
+            </AnimatePresence>
 
             <HeroSection hero={data.hero} />
             <AboutSection aboutPack={data.aboutPack} sectionViewport={sectionViewport} />
@@ -322,7 +343,7 @@ export default function LandingPage() {
                 sectionViewport={sectionViewport}
             />
             {showBlogSection ? <BlogSection posts={blogPosts} sectionViewport={sectionViewport} /> : null}
-            <ContactSection site={site} />
+            <ContactSection site={site} sectionViewport={sectionViewport} />
             <LandingFooter site={site} tagline={footerTagline} />
 
             {projectModal ? <ProjectCaseStudyModal project={projectModal} onClose={() => setProjectModal(null)} /> : null}

@@ -1,6 +1,6 @@
 import { motion } from 'framer-motion';
 import SectionTitle from '@/components/landing/SectionTitle';
-import { sectionVariants, staggerContainer, staggerItem } from '@/sections/landing/sectionVariants';
+import { sectionVariants, staggerContainer, staggerItem, chipStagger, chipItem } from '@/sections/landing/sectionVariants';
 
 export default function TestimonialsSection({ testimonials = [], clientsWithLogo = [], sectionViewport }) {
     return (
@@ -52,15 +52,28 @@ export default function TestimonialsSection({ testimonials = [], clientsWithLogo
             </motion.section>
 
             {clientsWithLogo.length > 0 ? (
-                <section className="border-y border-slate-200/80 px-4 py-14 dark:border-white/10">
+                <motion.section
+                    variants={sectionVariants}
+                    initial="hidden"
+                    whileInView="show"
+                    viewport={sectionViewport}
+                    className="border-y border-slate-200/80 px-4 py-14 dark:border-white/10"
+                >
                     <div className="mx-auto max-w-6xl">
                         <h2 className="text-center font-sans text-xs font-semibold uppercase tracking-[0.25em] text-slate-500 dark:text-slate-400">
                             Trusted by
                         </h2>
-                        <div className="mt-8 flex flex-wrap justify-center gap-x-12 gap-y-8 opacity-90">
+                        <motion.div
+                            variants={chipStagger}
+                            initial="hidden"
+                            whileInView="show"
+                            viewport={sectionViewport}
+                            className="mt-8 flex flex-wrap justify-center gap-x-12 gap-y-8 opacity-90"
+                        >
                             {clientsWithLogo.map((c) => (
-                                <div
+                                <motion.div
                                     key={c.id}
+                                    variants={chipItem}
                                     className="flex items-center gap-2 grayscale transition duration-300 hover:grayscale-0"
                                 >
                                     <img
@@ -68,11 +81,11 @@ export default function TestimonialsSection({ testimonials = [], clientsWithLogo
                                         alt={c.company_name || 'Client'}
                                         className="h-10 w-auto max-w-[140px] object-contain"
                                     />
-                                </div>
+                                </motion.div>
                             ))}
-                        </div>
+                        </motion.div>
                     </div>
-                </section>
+                </motion.section>
             ) : null}
         </>
     );
