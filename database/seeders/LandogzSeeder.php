@@ -271,7 +271,7 @@ class LandogzSeeder extends Seeder
             [
                 'name' => 'Rolan M. Benavidez Jr.',
                 'position' => 'Head / Senior Full-Stack Developer',
-                'bio' => 'Leads architecture and delivery across Laravel, React, WordPress, and Shopify — from APIs to production handoff.',
+                'bio' => 'Experienced web developer specializing in advanced web development, UI design, testing, and debugging — Laravel, React, WordPress, Shopify, PHP, APIs, plus Figma/Adobe XD.',
             ],
             [
                 'name' => 'Lester Angelo Dela Cruz',
