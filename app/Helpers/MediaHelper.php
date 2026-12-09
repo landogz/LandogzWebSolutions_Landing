@@ -12,6 +12,11 @@ class MediaHelper
             return null;
         }
 
+        // Avoid broken <img> tags when DB still has a path but the file was deleted.
+        if (! Storage::disk('public')->exists($path)) {
+            return null;
+        }
+
         return Storage::disk('public')->url($path);
     }
 }

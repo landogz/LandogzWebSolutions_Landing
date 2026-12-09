@@ -216,10 +216,16 @@ export default function LandingPage() {
                                 src={site.logo_url}
                                 alt={site?.company_name || 'Landogz'}
                                 className="h-9 max-h-9 w-auto max-w-[140px] object-contain object-left sm:max-w-none"
+                                onError={(e) => {
+                                    e.currentTarget.style.display = 'none';
+                                    const label = e.currentTarget.nextElementSibling;
+                                    if (label) label.classList.remove('hidden');
+                                }}
                             />
-                        ) : (
-                            <span className="truncate text-base sm:text-lg">{site?.company_name || 'Landogz'}</span>
-                        )}
+                        ) : null}
+                        <span className={`truncate text-base sm:text-lg ${site?.logo_url ? 'hidden' : ''}`}>
+                            {site?.company_name || 'Landogz'}
+                        </span>
                     </a>
                     <nav className="hidden items-center gap-4 text-sm font-medium text-slate-600 dark:text-slate-300 md:flex lg:gap-5">
                         {navIds
