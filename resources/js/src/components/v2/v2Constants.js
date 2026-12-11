@@ -1,4 +1,4 @@
-export const V2_PORTRAIT = '/v2/rolan.jpg';
+export const V2_PORTRAIT = '/img/rolan.jpg';
 export const V2_DISPLAY_NAME = 'Rolan M. Benavidez Jr.';
 export const V2_HANDLE = '@landogz';
 
