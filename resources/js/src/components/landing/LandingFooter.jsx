@@ -85,6 +85,14 @@ export default function LandingFooter({ site, tagline }) {
                             {site?.phone ? <li className="text-slate-700 dark:text-slate-300">{site.phone}</li> : null}
                             <li>
                                 <a
+                                    href="/v2"
+                                    className="text-xs font-medium text-sky-600 hover:text-sky-700 dark:text-sky-400 dark:hover:text-sky-300"
+                                >
+                                    Portfolio v2
+                                </a>
+                            </li>
+                            <li>
+                                <a
                                     href="/admin/login"
                                     className="text-xs text-slate-500 hover:text-slate-700 dark:text-slate-500 dark:hover:text-slate-300"
                                 >

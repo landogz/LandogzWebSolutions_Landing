@@ -1,5 +1,6 @@
 import { Routes, Route, Navigate } from 'react-router-dom';
 import LandingPage from '@/pages/LandingPage';
+import PortfolioV2Page from '@/pages/v2/PortfolioV2Page';
 import AdminLogin from '@/pages/admin/AdminLogin';
 import AdminLayout from '@/pages/admin/AdminLayout';
 import AdminDashboard from '@/pages/admin/AdminDashboard';
@@ -26,6 +27,7 @@ export default function App() {
         <Routes>
             <Route path="/blog/:slug" element={<LandingPage />} />
             <Route path="/" element={<LandingPage />} />
+            <Route path="/v2" element={<PortfolioV2Page />} />
             <Route path="/admin/login" element={<AdminLogin />} />
             <Route
                 path="/admin"
