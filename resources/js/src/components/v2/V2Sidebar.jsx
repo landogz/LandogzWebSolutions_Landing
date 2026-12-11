@@ -1,25 +1,23 @@
-import { Link } from 'react-router-dom';
+import { Link, NavLink } from 'react-router-dom';
+import { V2_NAV } from '@/components/v2/v2Constants';
 
-const navItems = [
-    { id: 'home', label: 'Home', icon: HomeIcon },
-    { id: 'projects', label: 'Projects', icon: FolderIcon },
-    { id: 'skills', label: 'Skills', icon: ToolsIcon },
-    { id: 'testimonials', label: 'Testimonials', icon: QuoteIcon },
-    { id: 'services', label: 'Services', icon: LayersIcon },
-    { id: 'about', label: 'About', icon: UserIcon },
-    { id: 'experience', label: 'Experience', icon: BriefcaseIcon },
-];
+const icons = {
+    home: HomeIcon,
+    projects: FolderIcon,
+    skills: ToolsIcon,
+    testimonials: QuoteIcon,
+    services: LayersIcon,
+    about: UserIcon,
+    experience: BriefcaseIcon,
+};
 
 export default function V2Sidebar({
     site,
     displayName,
     handle,
     avatarUrl,
-    activeId,
-    onNavigate,
     dark,
     onToggleTheme,
-    visitLabel,
     mobileOpen,
     onCloseMobile,
 }) {
@@ -28,19 +26,13 @@ export default function V2Sidebar({
 
     const body = (
         <>
-            <div className="flex items-start gap-3">
+            <Link to="/v2" onClick={onCloseMobile} className="flex items-start gap-3">
                 <div className="relative shrink-0">
-                    {avatarUrl ? (
-                        <img
-                            src={avatarUrl}
-                            alt=""
-                            className="h-14 w-14 rounded-2xl object-cover ring-2 ring-sky-400/80"
-                        />
-                    ) : (
-                        <div className="flex h-14 w-14 items-center justify-center rounded-2xl bg-sky-500/15 font-display text-lg font-bold text-sky-700 ring-2 ring-sky-400/80 dark:text-sky-300">
-                            {(displayName || 'L').charAt(0)}
-                        </div>
-                    )}
+                    <img
+                        src={avatarUrl}
+                        alt=""
+                        className="h-14 w-14 rounded-2xl object-cover object-top ring-2 ring-sky-400/80"
+                    />
                     <span
                         className="absolute -bottom-0.5 -right-0.5 flex h-5 w-5 items-center justify-center rounded-full bg-sky-500 text-white shadow"
                         aria-hidden
@@ -54,16 +46,13 @@ export default function V2Sidebar({
                         </svg>
                     </span>
                 </div>
-                <div className="min-w-0 pt-0.5">
+                <div className="min-w-0 pt-0.5 text-left">
                     <p className="truncate font-display text-base font-bold text-slate-900 dark:text-white">
                         {displayName}
                     </p>
                     <p className="truncate text-sm text-sky-600 dark:text-sky-400">{handle}</p>
-                    {visitLabel ? (
-                        <p className="mt-1 text-xs text-slate-500 dark:text-slate-400">{visitLabel}</p>
-                    ) : null}
                 </div>
-            </div>
+            </Link>
 
             <div className="mt-5 flex flex-wrap gap-2">
                 <SocialBtn href={social.facebook} label="Facebook">
@@ -105,22 +94,25 @@ export default function V2Sidebar({
             </div>
 
             <nav className="mt-6 flex flex-1 flex-col gap-1" aria-label="Portfolio sections">
-                {navItems.map(({ id, label, icon: Icon }) => {
-                    const active = activeId === id;
+                {V2_NAV.map(({ path, end, id, label }) => {
+                    const Icon = icons[id] || HomeIcon;
                     return (
-                        <button
-                            key={id}
-                            type="button"
-                            onClick={() => onNavigate(id)}
-                            className={`flex min-h-[44px] items-center gap-3 rounded-xl px-3 text-left text-sm font-medium transition ${
-                                active
-                                    ? 'bg-slate-200/80 text-slate-900 dark:bg-white/10 dark:text-white'
-                                    : 'text-slate-600 hover:bg-slate-100/80 dark:text-slate-400 dark:hover:bg-white/5'
-                            }`}
+                        <NavLink
+                            key={path}
+                            to={path}
+                            end={Boolean(end)}
+                            onClick={onCloseMobile}
+                            className={({ isActive }) =>
+                                `flex min-h-[44px] items-center gap-3 rounded-xl px-3 text-left text-sm font-medium transition ${
+                                    isActive
+                                        ? 'bg-slate-200/80 text-slate-900 dark:bg-white/10 dark:text-white'
+                                        : 'text-slate-600 hover:bg-slate-100/80 dark:text-slate-400 dark:hover:bg-white/5'
+                                }`
+                            }
                         >
                             <Icon className="h-4 w-4 shrink-0 opacity-80" />
                             {label}
-                        </button>
+                        </NavLink>
                     );
                 })}
             </nav>
@@ -141,12 +133,10 @@ export default function V2Sidebar({
 
     return (
         <>
-            {/* Desktop sidebar */}
             <aside className="fixed inset-y-0 left-0 z-40 hidden w-[17.5rem] flex-col border-r border-slate-200/70 bg-[#F7F5F0]/95 p-5 pt-[calc(1.25rem+env(safe-area-inset-top))] backdrop-blur-md lg:flex dark:border-white/10 dark:bg-slate-950/95">
                 {body}
             </aside>
 
-            {/* Mobile drawer */}
             {mobileOpen ? (
                 <div className="fixed inset-0 z-50 lg:hidden" role="dialog" aria-modal="true" aria-label="Menu">
                     <button

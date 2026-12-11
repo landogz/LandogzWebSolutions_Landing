@@ -43,7 +43,7 @@ export default function V2BentoGrid({
                             <img
                                 src={avatarUrl}
                                 alt={displayName}
-                                className="h-44 w-44 rounded-2xl object-cover ring-[3px] ring-sky-400 sm:h-52 sm:w-52"
+                                className="h-44 w-44 rounded-2xl object-cover object-top ring-[3px] ring-sky-400 sm:h-52 sm:w-52"
                             />
                         ) : (
                             <div className="flex h-44 w-44 items-center justify-center rounded-2xl bg-gradient-to-br from-sky-100 to-slate-100 font-display text-5xl font-bold text-sky-700 ring-[3px] ring-sky-400 sm:h-52 sm:w-52 dark:from-sky-900/40 dark:to-slate-800 dark:text-sky-300">

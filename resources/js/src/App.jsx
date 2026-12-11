@@ -1,6 +1,13 @@
 import { Routes, Route, Navigate } from 'react-router-dom';
 import LandingPage from '@/pages/LandingPage';
-import PortfolioV2Page from '@/pages/v2/PortfolioV2Page';
+import PortfolioV2Layout from '@/pages/v2/PortfolioV2Layout';
+import HomePage from '@/pages/v2/HomePage';
+import ProjectsPage from '@/pages/v2/ProjectsPage';
+import SkillsPage from '@/pages/v2/SkillsPage';
+import ServicesPage from '@/pages/v2/ServicesPage';
+import TestimonialsPage from '@/pages/v2/TestimonialsPage';
+import AboutPage from '@/pages/v2/AboutPage';
+import ExperiencePage from '@/pages/v2/ExperiencePage';
 import AdminLogin from '@/pages/admin/AdminLogin';
 import AdminLayout from '@/pages/admin/AdminLayout';
 import AdminDashboard from '@/pages/admin/AdminDashboard';
@@ -27,7 +34,15 @@ export default function App() {
         <Routes>
             <Route path="/blog/:slug" element={<LandingPage />} />
             <Route path="/" element={<LandingPage />} />
-            <Route path="/v2" element={<PortfolioV2Page />} />
+            <Route path="/v2" element={<PortfolioV2Layout />}>
+                <Route index element={<HomePage />} />
+                <Route path="projects" element={<ProjectsPage />} />
+                <Route path="skills" element={<SkillsPage />} />
+                <Route path="services" element={<ServicesPage />} />
+                <Route path="testimonials" element={<TestimonialsPage />} />
+                <Route path="about" element={<AboutPage />} />
+                <Route path="experience" element={<ExperiencePage />} />
+            </Route>
             <Route path="/admin/login" element={<AdminLogin />} />
             <Route
                 path="/admin"
