@@ -1,4 +1,5 @@
-import { useEffect, useId, useRef } from 'react';
+import { useEffect, useId, useRef, useState } from 'react';
+import ImageLightbox from '@/components/lightbox/ImageLightbox';
 import ProjectCardPreview from '@/components/landing/ProjectCardPreview';
 
 /** Label app-store style download links; otherwise use the fallback. */
@@ -16,6 +17,7 @@ export default function ProjectCaseStudyModal({ project, onClose }) {
     const titleId = useId();
     const closeRef = useRef(null);
     const previouslyFocused = useRef(null);
+    const [lightboxIndex, setLightboxIndex] = useState(null);
 
     useEffect(() => {
         previouslyFocused.current = document.activeElement;
@@ -122,14 +124,21 @@ export default function ProjectCaseStudyModal({ project, onClose }) {
                     <div className="mt-5">
                         <h4 className="text-xs font-bold uppercase tracking-wider text-slate-500">Screenshots</h4>
                         <div className="mt-2 flex snap-x gap-3 overflow-x-auto pb-2">
-                            {project.gallery_urls.map((src) => (
-                                <img
+                            {project.gallery_urls.map((src, i) => (
+                                <button
                                     key={src}
-                                    src={src}
-                                    alt={`${project.title} screenshot`}
-                                    loading="lazy"
-                                    className="h-64 w-auto shrink-0 snap-start rounded-xl border border-slate-200 object-contain dark:border-white/10"
-                                />
+                                    type="button"
+                                    className="shrink-0 snap-start cursor-zoom-in rounded-xl focus:outline-none focus-visible:ring-2 focus-visible:ring-sky-500"
+                                    onClick={() => setLightboxIndex(i)}
+                                    aria-label={`Enlarge screenshot ${i + 1}`}
+                                >
+                                    <img
+                                        src={src}
+                                        alt={`${project.title} screenshot ${i + 1}`}
+                                        loading="lazy"
+                                        className="h-64 w-auto rounded-xl border border-slate-200 object-contain dark:border-white/10"
+                                    />
+                                </button>
                             ))}
                         </div>
                     </div>
@@ -158,6 +167,13 @@ export default function ProjectCaseStudyModal({ project, onClose }) {
                     ) : null}
                 </div>
             </div>
+            <ImageLightbox
+                images={project.gallery_urls || []}
+                index={lightboxIndex}
+                onChange={setLightboxIndex}
+                onClose={() => setLightboxIndex(null)}
+                alt={`${project.title} screenshot`}
+            />
         </div>
     );
 }
