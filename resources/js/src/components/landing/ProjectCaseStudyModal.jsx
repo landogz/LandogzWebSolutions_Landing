@@ -1,6 +1,17 @@
 import { useEffect, useId, useRef } from 'react';
 import ProjectCardPreview from '@/components/landing/ProjectCardPreview';
 
+/** Label app-store style download links; otherwise use the fallback. */
+function linkLabel(url, fallback) {
+    if (/\.apk(\?|$)/i.test(url)) {
+        return 'Download Android (APK)';
+    }
+    if (/\/download\/ios/i.test(url)) {
+        return 'Download iOS';
+    }
+    return fallback;
+}
+
 export default function ProjectCaseStudyModal({ project, onClose }) {
     const titleId = useId();
     const closeRef = useRef(null);
@@ -107,6 +118,23 @@ export default function ProjectCaseStudyModal({ project, onClose }) {
                     </div>
                 ) : null}
 
+                {(project.gallery_urls || []).length > 0 ? (
+                    <div className="mt-5">
+                        <h4 className="text-xs font-bold uppercase tracking-wider text-slate-500">Screenshots</h4>
+                        <div className="mt-2 flex snap-x gap-3 overflow-x-auto pb-2">
+                            {project.gallery_urls.map((src) => (
+                                <img
+                                    key={src}
+                                    src={src}
+                                    alt={`${project.title} screenshot`}
+                                    loading="lazy"
+                                    className="h-64 w-auto shrink-0 snap-start rounded-xl border border-slate-200 object-contain dark:border-white/10"
+                                />
+                            ))}
+                        </div>
+                    </div>
+                ) : null}
+
                 <div className="mt-6 flex flex-wrap gap-3">
                     {project.project_url ? (
                         <a
@@ -115,7 +143,7 @@ export default function ProjectCaseStudyModal({ project, onClose }) {
                             target="_blank"
                             rel="noreferrer"
                         >
-                            Live site
+                            {linkLabel(project.project_url, 'Live site')}
                         </a>
                     ) : null}
                     {project.github_url ? (
@@ -125,7 +153,7 @@ export default function ProjectCaseStudyModal({ project, onClose }) {
                             target="_blank"
                             rel="noreferrer"
                         >
-                            GitHub
+                            {linkLabel(project.github_url, 'GitHub')}
                         </a>
                     ) : null}
                 </div>
